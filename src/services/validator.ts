@@ -4,24 +4,25 @@ import {
   RESPONSE_DATA_KEYS,
   WINNER_KEYS,
   ZERO,
-} from "@/constants/constants.ts";
-import type { Car, CarProperties, ModalData } from "@/types";
+} from '@/constants/constants';
+import type { Car, CarProperties, ModalData } from '@/types';
 import type {
   FullData,
   ResponseCarData,
   ResponseData,
   ResponseWinnerData,
   Winner,
-} from "@/types/api-service-types.ts";
-import { Sort } from "@/types/api-service-types.ts";
-import type { Injectable } from "@/types/di-container-types.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import type { RaceData } from "@/types/race-service-types.ts";
-import type { TypesForValidator } from "@/types/validator-types.ts";
-import { TypeNames } from "@/types/validator-types.ts";
+} from '@/types/api-service-types';
+import { Sort } from '@/types/api-service-types';
+import type { Injectable } from '@/types/di-container-types';
+import { ServiceName } from '@/types/di-container-types';
+import type { RaceData } from '@/types/race-service-types';
+import type { TypesForValidator } from '@/types/validator-types';
+import { TypeNames } from '@/types/validator-types';
 
 export class Validator implements Injectable {
   public name = ServiceName.VALIDATOR;
+
   private privateTypes = {
     object: TypeNames.object,
     string: TypeNames.string,
@@ -43,7 +44,7 @@ export class Validator implements Injectable {
     [TypeNames.responseCarData]: (value: unknown): value is ResponseCarData =>
       this.isResponseCarData(value),
     [TypeNames.responseWinnerData]: (
-      value: unknown,
+      value: unknown
     ): value is ResponseWinnerData => this.isResponseWinnerData(value),
     [TypeNames.responseData]: (value: unknown): value is ResponseData =>
       this.isResponseData(value),
@@ -60,14 +61,15 @@ export class Validator implements Injectable {
       this.isCarProperties(value),
     [TypeNames.modalData]: (value: unknown): value is ModalData =>
       this.isModelData(value),
-    [TypeNames.sort]: Validator.isSort,
+    [TypeNames.sort]: (value: unknown): value is Sort =>
+      Validator.isSort(value),
     [TypeNames.fullData]: (value: unknown): value is FullData[] =>
       this.isFullData(value),
   };
 
   private static isArrayOf<T>(
     value: unknown,
-    check: (item: unknown) => item is T,
+    check: (item: unknown) => item is T
   ): value is T[] {
     return Array.isArray(value) && value.every((element) => check(element));
   }
@@ -78,12 +80,12 @@ export class Validator implements Injectable {
 
   public validate<T extends TypeNames>(
     typeName: T,
-    value: unknown,
+    value: unknown
   ): value is TypesForValidator[T] {
     return this.typesConfig[typeName](value);
   }
 
-  private isObject(value: unknown): value is object {
+  private isObject(value: unknown): value is Record<string, unknown> {
     return typeof value === this.privateTypes.object && value !== null;
   }
 

@@ -7,26 +7,26 @@ export interface ButtonOptions {
 }
 
 export enum ControlsButtonConfig {
-  EDIT = "EDIT",
-  DELETE = "DELETE",
-  START_ENGINE = "START_ENGINE",
-  STOP_ENGINE = "STOP_ENGINE",
+  EDIT = 'EDIT',
+  DELETE = 'DELETE',
+  START_ENGINE = 'START_ENGINE',
+  STOP_ENGINE = 'STOP_ENGINE',
 }
 
 export enum PaginationButtonConfig {
-  NEXT = "NEXT",
-  PREVIOUS = "PREVIOUS",
-  FIRST = "FIRST",
-  LAST = "LAST",
+  NEXT = 'NEXT',
+  PREVIOUS = 'PREVIOUS',
+  FIRST = 'FIRST',
+  LAST = 'LAST',
 }
 
 export enum FormButtonsConfig {
-  CROSS = "CROSS",
-  CONFIRM = "CONFIRM",
+  CROSS = 'CROSS',
+  CONFIRM = 'CONFIRM',
 }
 
 export enum RaceButtonConfig {
-  START_RACE = "START_RACE",
-  RESET = "RESET",
-  GENERATE_CARS = "GENERATE_CARS",
+  START_RACE = 'START_RACE',
+  RESET = 'RESET',
+  GENERATE_CARS = 'GENERATE_CARS',
 }

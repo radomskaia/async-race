@@ -1,5 +1,5 @@
-import type { Car, CarProperties, SetPageCallback } from "@/types/index.ts";
-import type { RaceData } from "@/types/race-service-types.ts";
+import type { Car, CarProperties, SetPageCallback } from '@/types/index';
+import type { RaceData } from '@/types/race-service-types';
 
 export type DeleteData = (url: string) => Promise<void>;
 
@@ -7,7 +7,7 @@ export type UpdateCar = ({ id, ...properties }: Car) => Promise<void>;
 
 export type CreateCar = (
   properties: CarProperties,
-  callback?: SetPageCallback,
+  callback?: SetPageCallback
 ) => Promise<unknown>;
 
 export interface Winner {
@@ -16,17 +16,17 @@ export interface Winner {
   time: number;
 }
 
-export enum REQUEST_METHOD {
-  POST = "POST",
-  PUT = "PUT",
-  DELETE = "DELETE",
-  PATCH = "PATCH",
+export enum RequestMethod {
+  POST = 'POST',
+  PUT = 'PUT',
+  DELETE = 'DELETE',
+  PATCH = 'PATCH',
 }
 
 export type RequestEngine = (
   status: EngineStatus,
   carId: number,
-  signal?: AbortSignal,
+  signal?: AbortSignal
 ) => Promise<RaceData>;
 
 export interface ResponseData {
@@ -36,7 +36,7 @@ export interface ResponseData {
 
 export type CombinedResponse<T> = (
   url: string,
-  init?: RequestInit,
+  init?: RequestInit
 ) => Promise<T>;
 
 export interface ResponseCarData extends ResponseData {
@@ -64,44 +64,44 @@ export interface SortedPaginationParameters
     SortedParameters {}
 
 export type GetCarsHandler = (
-  parameters: PaginationParameters,
+  parameters: PaginationParameters
 ) => Promise<ResponseCarData>;
 
 export type GetWinnersHandler = (
-  parameters: SortedPaginationParameters,
+  parameters: SortedPaginationParameters
 ) => Promise<{
   count: number;
   data: FullData[];
 }>;
 
 export enum Order {
-  ASC = "ASC",
-  DESC = "DESC",
+  ASC = 'ASC',
+  DESC = 'DESC',
 }
 
 export enum Sort {
-  ID = "id",
-  WINS = "wins",
-  TIME = "time",
+  ID = 'id',
+  WINS = 'wins',
+  TIME = 'time',
 }
 
 export enum EngineStatus {
-  STARTED = "started",
-  STOPPED = "stopped",
-  DRIVE = "drive",
+  STARTED = 'started',
+  STOPPED = 'stopped',
+  DRIVE = 'drive',
 }
 
 export type CreateOrUpdateHandler = (
   url: string,
   data: unknown,
-  signal?: AbortSignal,
+  signal?: AbortSignal
 ) => Promise<unknown>;
 
 export type SendData = (
   url: string,
   data: unknown,
-  method: REQUEST_METHOD,
-  signal?: AbortSignal,
+  method: RequestMethod,
+  signal?: AbortSignal
 ) => Promise<unknown>;
 
 export interface FullData extends Winner, Car {}

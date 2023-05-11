@@ -1,15 +1,15 @@
-import { BaseComponent } from "@/components/base-component.ts";
-import utilitiesStyles from "@/styles/utilities.module.css";
-import styles from "@/components/modal/base/modal.module.css";
-import { errorHandler } from "@/utilities/utilities.ts";
+import { BaseComponent } from '@/components/base-component';
+import utilitiesStyles from '@/styles/utilities.module.css';
+import styles from '@/components/modal/base/modal.module.css';
+import { errorHandler } from '@/utilities/utilities';
 
-export abstract class BaseModal extends BaseComponent<"dialog"> {
+export abstract class BaseModal extends BaseComponent<'dialog'> {
   protected readonly modalWrapper: HTMLDivElement;
 
   protected constructor() {
     super();
     this.modalWrapper = this.addWrapper();
-    this.element.addEventListener("close", () => {
+    this.element.addEventListener('close', () => {
       this.element.remove();
     });
   }
@@ -25,10 +25,10 @@ export abstract class BaseModal extends BaseComponent<"dialog"> {
 
   protected createElement(): HTMLDialogElement {
     const modal = this.createDOMElement({
-      tagName: "dialog",
+      tagName: 'dialog',
       classList: [styles.modal],
     });
-    modal.addEventListener("click", (event) => {
+    modal.addEventListener('click', (event) => {
       if (event.target === event.currentTarget) {
         this.element.close();
       }
@@ -38,7 +38,7 @@ export abstract class BaseModal extends BaseComponent<"dialog"> {
 
   protected addWrapper(): HTMLDivElement {
     const modalWrapper = this.createDOMElement({
-      tagName: "div",
+      tagName: 'div',
       classList: [
         styles.wrapper,
         utilitiesStyles.flex,

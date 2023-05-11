@@ -1,9 +1,11 @@
-import { ButtonSettings } from "@/components/buttons/settings/button-settings.ts";
-import { BUTTON_TITLE, ICON_PATH } from "@/constants/buttons-constants.ts";
+import { ButtonSettings } from '@/components/buttons/settings/button-settings';
+import { BUTTON_TITLE, ICON_PATH } from '@/constants/buttons-constants';
 
 export class ThemeButton extends ButtonSettings {
   protected readonly pathOn: string;
+
   protected readonly pathOff = ICON_PATH.THEME.OFF;
+
   protected readonly title: string;
 
   constructor() {

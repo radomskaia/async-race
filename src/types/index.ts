@@ -1,9 +1,9 @@
-import type { ButtonOptions } from "@/types/button-types.ts";
+import type { ButtonOptions } from '@/types/button-types';
 
 export type Callback = () => void;
 export type SetPageCallback = (
   newPage: number | null,
-  isCreate?: boolean,
+  isCreate?: boolean
 ) => Promise<void>;
 
 interface Options {
@@ -17,7 +17,7 @@ export interface ElementOptions<T> extends Options {
 }
 
 export interface CreateSVGIconOptions
-  extends Required<Omit<ButtonOptions, "title">> {
+  extends Required<Omit<ButtonOptions, 'title'>> {
   attributes?: Record<string, string>;
 }
 

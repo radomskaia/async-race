@@ -1,8 +1,8 @@
-import { Home } from "@/pages/home/home.ts";
-import { NotFound } from "@/pages/not-found.ts";
-import { Winners } from "@/pages/winners/winners.ts";
-import type { ComponentConstructor } from "@/types/router-type.ts";
-import { PAGE_PATH } from "@/constants/constants.ts";
+import { Home } from '@/pages/home/home';
+import { NotFound } from '@/pages/not-found';
+import { Winners } from '@/pages/winners/winners';
+import type { ComponentConstructor } from '@/types/router-type';
+import { PAGE_PATH } from '@/constants/constants';
 
 export const appRoutes = new Map<string, ComponentConstructor>([
   [PAGE_PATH.HOME, Home],

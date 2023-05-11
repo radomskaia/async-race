@@ -1,43 +1,47 @@
-import { BaseComponent } from "@/components/base-component.ts";
-import carStyles from "@/components/cars/cars-list.module.css";
-import utilitiesStyles from "@/styles/utilities.module.css";
-import { IconButton } from "@/components/buttons/icon-button.ts";
-import { BUTTON_TEXT, ICON_PATH } from "@/constants/buttons-constants.ts";
-import type { Car, CarProperties } from "@/types";
-import { CarNameInput } from "@/components/input/car-name-input.ts";
-import { CarColorInput } from "@/components/input/car-color-input.ts";
-import { INPUT_NAMES } from "@/constants/input-constants.ts";
-import { MESSAGES } from "@/constants/constants.ts";
-import { getRandomHEX } from "@/utilities/utilities.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { DIContainer } from "@/services/di-container.ts";
-import type { FormButtonsConfig } from "@/types/button-types.ts";
-import { StorageKeys } from "@/types/session-storage-types.ts";
-import { TypeNames } from "@/types/validator-types.ts";
+import { BaseComponent } from '@/components/base-component';
+import carStyles from '@/components/cars/cars-list.module.css';
+import utilitiesStyles from '@/styles/utilities.module.css';
+import { IconButton } from '@/components/buttons/icon-button';
+import { BUTTON_TEXT, ICON_PATH } from '@/constants/buttons-constants';
+import type { Car, CarProperties } from '@/types';
+import { CarNameInput } from '@/components/input/car-name-input';
+import { CarColorInput } from '@/components/input/car-color-input';
+import { INPUT_NAMES } from '@/constants/input-constants';
+import { MESSAGES } from '@/constants/constants';
+import { getRandomHEX } from '@/utilities/utilities';
+import { ServiceName } from '@/types/di-container-types';
+import { DIContainer } from '@/services/di-container';
+import type { FormButtonsConfig } from '@/types/button-types';
+import { StorageKeys } from '@/types/session-storage-types';
+import { TypeNames } from '@/types/validator-types';
 
-export abstract class BaseForm extends BaseComponent<"form", number> {
+export abstract class BaseForm extends BaseComponent<'form', number> {
   protected readonly nameElement;
+
   protected colorElement;
+
   protected apiService = DIContainer.getInstance().getService(
-    ServiceName.GARAGE,
+    ServiceName.GARAGE
   );
+
   protected validator = DIContainer.getInstance().getService(
-    ServiceName.VALIDATOR,
+    ServiceName.VALIDATOR
   );
+
   protected constructor(value?: Car) {
     super(value?.id);
     const storage = DIContainer.getInstance().getService(ServiceName.STORAGE);
 
     const carProperties = storage.load(
       StorageKeys.carProperties,
-      TypeNames.carProperties,
+      TypeNames.carProperties
     );
     this.nameElement = this.addCarName(value?.name ?? carProperties?.name);
     const color = value?.color ?? carProperties?.color ?? getRandomHEX();
     this.colorElement = new CarColorInput(color);
     this.appendElement(
       this.colorElement.getElement(),
-      this.nameElement.getElement(),
+      this.nameElement.getElement()
     );
   }
 
@@ -51,7 +55,7 @@ export abstract class BaseForm extends BaseComponent<"form", number> {
 
   protected createElement(id: number): HTMLFormElement {
     const form = this.createDOMElement({
-      tagName: "form",
+      tagName: 'form',
       classList: [carStyles.form],
     });
     this.addClassList(
@@ -60,9 +64,9 @@ export abstract class BaseForm extends BaseComponent<"form", number> {
         utilitiesStyles.gap10,
         utilitiesStyles.alignCenter,
       ],
-      form,
+      form
     );
-    form.addEventListener("submit", (event) => this.formHandler(event, id));
+    form.addEventListener('submit', (event) => this.formHandler(event, id));
     return form;
   }
 

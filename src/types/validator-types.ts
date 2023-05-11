@@ -5,28 +5,28 @@ import type {
   ResponseWinnerData,
   Sort,
   Winner,
-} from "@/types/api-service-types.ts";
-import type { Car, CarProperties, ModalData } from "@/types/index.ts";
-import type { RaceData } from "@/types/race-service-types.ts";
+} from '@/types/api-service-types';
+import type { Car, CarProperties, ModalData } from '@/types/index';
+import type { RaceData } from '@/types/race-service-types';
 
 export enum TypeNames {
-  object = "object",
-  string = "string",
-  number = "number",
-  positiveNumber = "positiveNumber",
-  boolean = "boolean",
-  responseCarData = "responseCarData",
-  responseWinnerData = "responseWinnerData",
-  responseData = "responseData",
-  raceData = "raceData",
-  carArray = "carArray",
-  winnerArray = "winnerArray",
-  car = "car",
-  winner = "winner",
-  carProperties = "carProperties",
-  modalData = "modalData",
-  sort = "sort",
-  fullData = "fullData",
+  object = 'object',
+  string = 'string',
+  number = 'number',
+  positiveNumber = 'positiveNumber',
+  boolean = 'boolean',
+  responseCarData = 'responseCarData',
+  responseWinnerData = 'responseWinnerData',
+  responseData = 'responseData',
+  raceData = 'raceData',
+  carArray = 'carArray',
+  winnerArray = 'winnerArray',
+  car = 'car',
+  winner = 'winner',
+  carProperties = 'carProperties',
+  modalData = 'modalData',
+  sort = 'sort',
+  fullData = 'fullData',
 }
 
 export interface TypesForValidator {

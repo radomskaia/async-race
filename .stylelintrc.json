@@ -552,8 +552,7 @@
     "time-min-milliseconds": 10,
     "unit-no-unknown": true,
     "value-keyword-case": "lower",
-    "value-no-vendor-prefix": true,
-    "media-feature-range-notation": "prefix"
+    "value-no-vendor-prefix": true
   },
   "overrides": [
     {

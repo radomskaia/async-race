@@ -1,14 +1,16 @@
-import { LS_PREFIX } from "@/constants/constants.ts";
-import type { Injectable } from "@/types/di-container-types.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import type { TypeNames, TypesForValidator } from "@/types/validator-types.ts";
-import { DIContainer } from "@/services/di-container.ts";
+import { LS_PREFIX } from '@/constants/constants';
+import type { Injectable } from '@/types/di-container-types';
+import { ServiceName } from '@/types/di-container-types';
+import type { TypeNames, TypesForValidator } from '@/types/validator-types';
+import { DIContainer } from '@/services/di-container';
 
 export class SessionStorage implements Injectable {
   public name = ServiceName.STORAGE;
+
   private readonly prefix = LS_PREFIX;
+
   private validator = DIContainer.getInstance().getService(
-    ServiceName.VALIDATOR,
+    ServiceName.VALIDATOR
   );
 
   public save(key: string, value: unknown): void {
@@ -18,7 +20,7 @@ export class SessionStorage implements Injectable {
 
   public load<T extends TypeNames>(
     key: string,
-    typeName: T,
+    typeName: T
   ): TypesForValidator[T] | null {
     const storageKey = this.prefix + key;
     const value = globalThis.sessionStorage.getItem(storageKey);
@@ -26,7 +28,7 @@ export class SessionStorage implements Injectable {
       return null;
     }
     try {
-      const result = JSON.parse(value);
+      const result: unknown = JSON.parse(value);
       if (this.validator.validate(typeName, result)) {
         return result;
       }

@@ -1,4 +1,4 @@
-import type { AnimateCar } from "@/services/race/animate-car.ts";
+import type { AnimateCar } from '@/services/race/animate-car';
 
 export interface RaceData extends Record<string, number> {
   velocity: number;

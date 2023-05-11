@@ -1,25 +1,27 @@
-import { BaseModal } from "@/components/modal/base/base-modal.ts";
-import utilitiesStyles from "@/styles/utilities.module.css";
-import { ActionType } from "@/types/event-emitter-types.ts";
-import type { ModalData } from "@/types";
+import { BaseModal } from '@/components/modal/base/base-modal';
+import utilitiesStyles from '@/styles/utilities.module.css';
+import { ActionType } from '@/types/event-emitter-types';
+import type { ModalData } from '@/types';
 import {
   NOTIFICATION_TIME,
   TIME_MESSAGE,
   TWO,
   WINNER_MESSAGE,
-} from "@/constants/constants.ts";
-import { TypeNames } from "@/types/validator-types.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { DIContainer } from "@/services/di-container.ts";
+} from '@/constants/constants';
+import { TypeNames } from '@/types/validator-types';
+import { ServiceName } from '@/types/di-container-types';
+import { DIContainer } from '@/services/di-container';
 
 export class WinnerModal extends BaseModal {
   private static instance: WinnerModal | undefined;
+
   private modalText: HTMLParagraphElement | null = null;
+
   private constructor() {
     super();
     this.modalWrapper.append(this.addContent());
     const validator = DIContainer.getInstance().getService(
-      ServiceName.VALIDATOR,
+      ServiceName.VALIDATOR
     );
     this.registerEvent(ActionType.winnerDetected, (winner) => {
       if (validator.validate(TypeNames.modalData, winner)) {
@@ -47,13 +49,15 @@ export class WinnerModal extends BaseModal {
 
   public changeWinner(winner: ModalData): void {
     if (this.modalText) {
-      this.modalText.textContent = `${WINNER_MESSAGE} ${winner.name} ${TIME_MESSAGE} ${winner.time.toFixed(TWO)}s`;
+      this.modalText.textContent = `${WINNER_MESSAGE} ${
+        winner.name
+      } ${TIME_MESSAGE} ${winner.time.toFixed(TWO)}s`;
     }
   }
 
   protected addContent(): HTMLDivElement {
     const div = this.createDOMElement({
-      tagName: "div",
+      tagName: 'div',
       classList: [
         utilitiesStyles.flex,
         utilitiesStyles.flexColumn,
@@ -62,7 +66,7 @@ export class WinnerModal extends BaseModal {
       ],
     });
     const text = this.createDOMElement({
-      tagName: "p",
+      tagName: 'p',
       classList: [],
     });
 

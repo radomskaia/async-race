@@ -1,8 +1,9 @@
-import { BaseComponent } from "@/components/base-component.ts";
-import { EMPTY_STRING } from "@/constants/constants.ts";
+import { BaseComponent } from '@/components/base-component';
+import { EMPTY_STRING } from '@/constants/constants';
 
-export class BaseInput extends BaseComponent<"input"> {
+export class BaseInput extends BaseComponent<'input'> {
   private defaultValue = EMPTY_STRING;
+
   constructor(value?: string) {
     super();
     if (value) {
@@ -32,7 +33,7 @@ export class BaseInput extends BaseComponent<"input"> {
 
   protected createElement(): HTMLInputElement {
     return this.createDOMElement({
-      tagName: "input",
+      tagName: 'input',
     });
   }
 }

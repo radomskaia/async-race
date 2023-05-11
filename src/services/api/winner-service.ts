@@ -2,19 +2,23 @@ import type {
   FullData,
   GetWinnersHandler,
   Winner,
-} from "@/types/api-service-types.ts";
-import { API_URLS, ERROR_MESSAGES } from "@/constants/constants.ts";
-import type { Injectable } from "@/types/di-container-types.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { DIContainer } from "@/services/di-container.ts";
-import { ActionType } from "@/types/event-emitter-types.ts";
-import { TypeNames } from "@/types/validator-types.ts";
+} from '@/types/api-service-types';
+import { ApiUrls, ERROR_MESSAGES } from '@/constants/constants';
+import type { Injectable } from '@/types/di-container-types';
+import { ServiceName } from '@/types/di-container-types';
+import { DIContainer } from '@/services/di-container';
+import { ActionType } from '@/types/event-emitter-types';
+import { TypeNames } from '@/types/validator-types';
 
 export class WinnerService implements Injectable {
   public name = ServiceName.WINNER;
-  private url = API_URLS.WINNERS;
+
+  private url = ApiUrls.WINNERS;
+
   private apiService;
+
   private diContainer;
+
   private validator;
 
   constructor() {
@@ -34,9 +38,9 @@ export class WinnerService implements Injectable {
     };
   }
 
-  public async deleteWinner(id: number): Promise<void> {
+  public deleteWinner(id: number): Promise<void> {
     const url = `${this.url}/${id}`;
-    void this.apiService.deleteData(url);
+    return this.apiService.deleteData(url);
   }
 
   public async create(data: Winner): Promise<void> {
@@ -57,7 +61,7 @@ export class WinnerService implements Injectable {
   }
 
   public async notify(winnerData: Winner): Promise<void> {
-    const id = winnerData.id;
+    const { id } = winnerData;
     const data = await this.diContainer
       .getService(ServiceName.GARAGE)
       .getCar(id);
@@ -69,9 +73,7 @@ export class WinnerService implements Injectable {
 
   public async getWinner(id: number): Promise<Winner> {
     const url = `${this.url}/${id}`;
-    let data: unknown;
-
-    data = await this.apiService.getData(url);
+    const data: unknown = await this.apiService.getData(url);
     if (
       !this.validator.validate(TypeNames.responseData, data) ||
       !this.validator.validate(TypeNames.winner, data.data)
@@ -88,29 +90,18 @@ export class WinnerService implements Injectable {
       _sort: parameters.sort,
       _order: parameters.order,
     });
-    const url = `${this.url}?${query}`;
-    let data: unknown;
-
-    data = await this.apiService.getData(url);
+    const url = `${this.url}?${query.toString()}`;
+    const data: unknown = await this.apiService.getData(url);
     if (!this.validator.validate(TypeNames.responseWinnerData, data)) {
       throw new Error(ERROR_MESSAGES.INVALID_DATA);
     }
-    const result: {
-      count: number;
-      data: FullData[];
-    } = {
-      count: data.count,
-      data: [],
-    };
-    for (const { id } of data.data) {
-      const carData = await this.diContainer
-        .getService(ServiceName.GARAGE)
-        .getCar(id);
-      const winner = data.data.find((item) => item.id === id);
-      if (winner) {
-        result.data.push({ ...winner, ...carData });
-      }
-    }
-    return result;
+    const garageService = this.diContainer.getService(ServiceName.GARAGE);
+    const fullData: FullData[] = await Promise.all(
+      data.data.map(async (winner) => ({
+        ...winner,
+        ...(await garageService.getCar(winner.id)),
+      }))
+    );
+    return { count: data.count, data: fullData };
   };
 }

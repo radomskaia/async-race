@@ -1,17 +1,17 @@
-import { BaseForm } from "@/components/car-form/base-form.ts";
-import { errorHandler, getRandomHEX } from "@/utilities/utilities.ts";
-import { FormButtonsConfig } from "@/types/button-types.ts";
-import { ActionType } from "@/types/event-emitter-types.ts";
-import { DIContainer } from "@/services/di-container.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { StorageKeys } from "@/types/session-storage-types.ts";
+import { BaseForm } from '@/components/car-form/base-form';
+import { errorHandler, getRandomHEX } from '@/utilities/utilities';
+import { FormButtonsConfig } from '@/types/button-types';
+import { ActionType } from '@/types/event-emitter-types';
+import { DIContainer } from '@/services/di-container';
+import { ServiceName } from '@/types/di-container-types';
+import { StorageKeys } from '@/types/session-storage-types';
 
 export class CreateForm extends BaseForm {
   constructor() {
     super();
     this.addFormButton();
     const storage = DIContainer.getInstance().getService(ServiceName.STORAGE);
-    window.addEventListener("beforeunload", () => {
+    window.addEventListener('beforeunload', () => {
       storage.save(StorageKeys.carProperties, this.getFormData());
     });
     this.registerEvent(ActionType.changeRoute, () => {

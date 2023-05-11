@@ -1,21 +1,29 @@
-import type { ResponseWinnerData } from "@/types/api-service-types.ts";
-import type { Order, Sort } from "@/types/api-service-types.ts";
-import { BasePagination } from "@/components/pagination/base-pagination.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { DIContainer } from "@/services/di-container.ts";
-import { PAGE_NAME, WINNERS_PER_PAGE } from "@/constants/constants.ts";
-import { errorHandler } from "@/utilities/utilities.ts";
-import type { WinnerService } from "@/services/api/winner-service.ts";
+import type {
+  ResponseWinnerData,
+  Order,
+  Sort,
+} from '@/types/api-service-types';
+import { BasePagination } from '@/components/pagination/base-pagination';
+import { ServiceName } from '@/types/di-container-types';
+import { DIContainer } from '@/services/di-container';
+import { PAGE_NAME, WINNERS_PER_PAGE } from '@/constants/constants';
+import { errorHandler } from '@/utilities/utilities';
+import type { WinnerService } from '@/services/api/winner-service';
 
 export class WinnerPagination extends BasePagination<
   WinnerService,
   ResponseWinnerData
 > {
   protected limit;
+
   protected order;
+
   protected sort;
+
   protected eventEmitter;
+
   protected apiHandler;
+
   constructor(order: Order, sort: Sort) {
     super(PAGE_NAME.WINNERS);
     const diContainer = DIContainer.getInstance();

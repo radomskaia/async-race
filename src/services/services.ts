@@ -1,14 +1,14 @@
-import { DIContainer } from "@/services/di-container.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { Router } from "@/services/router.ts";
-import { ApiService } from "@/services/api/api-service.ts";
-import { RaceService } from "@/services/race/race-service.ts";
-import { EventEmitter } from "@/services/event-emitter.ts";
-import { WinnerService } from "@/services/api/winner-service.ts";
-import { GarageService } from "@/services/api/garage-service.ts";
-import { EngineService } from "@/services/api/engine-service.ts";
-import { SessionStorage } from "@/services/session-storage.ts";
-import { Validator } from "@/services/validator.ts";
+import { DIContainer } from '@/services/di-container';
+import { ServiceName } from '@/types/di-container-types';
+import { Router } from '@/services/router';
+import { ApiService } from '@/services/api/api-service';
+import { RaceService } from '@/services/race/race-service';
+import { EventEmitter } from '@/services/event-emitter';
+import { WinnerService } from '@/services/api/winner-service';
+import { GarageService } from '@/services/api/garage-service';
+import { EngineService } from '@/services/api/engine-service';
+import { SessionStorage } from '@/services/session-storage';
+import { Validator } from '@/services/validator';
 
 export function registerServices(): void {
   const diContainer = DIContainer.getInstance();

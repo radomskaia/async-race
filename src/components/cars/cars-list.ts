@@ -1,15 +1,16 @@
-import type { AddCarsList, Car } from "@/types";
-import { BaseComponent } from "@/components/base-component.ts";
-import carStyles from "@/components/cars/cars-list.module.css";
-import { CarItem } from "@/components/cars/car-item.ts";
-import utilitiesStyles from "@/styles/utilities.module.css";
-import { DIContainer } from "@/services/di-container.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { ActionType } from "@/types/event-emitter-types.ts";
-import { TypeNames } from "@/types/validator-types.ts";
+import type { AddCarsList, Car } from '@/types';
+import { BaseComponent } from '@/components/base-component';
+import carStyles from '@/components/cars/cars-list.module.css';
+import { CarItem } from '@/components/cars/car-item';
+import utilitiesStyles from '@/styles/utilities.module.css';
+import { DIContainer } from '@/services/di-container';
+import { ServiceName } from '@/types/di-container-types';
+import { ActionType } from '@/types/event-emitter-types';
+import { TypeNames } from '@/types/validator-types';
 
-export class CarsList extends BaseComponent<"ul"> {
+export class CarsList extends BaseComponent<'ul'> {
   private readonly raceService;
+
   constructor() {
     super();
     const diContainer = DIContainer.getInstance();
@@ -37,9 +38,9 @@ export class CarsList extends BaseComponent<"ul"> {
     }
   };
 
-  protected createElement(): HTMLElementTagNameMap["ul"] {
+  protected createElement(): HTMLElementTagNameMap['ul'] {
     return this.createDOMElement({
-      tagName: "ul",
+      tagName: 'ul',
       classList: [
         carStyles.carsList,
         utilitiesStyles.flex,

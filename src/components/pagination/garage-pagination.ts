@@ -1,27 +1,31 @@
-import type { ResponseCarData } from "@/types/api-service-types.ts";
-import { ActionType } from "@/types/event-emitter-types.ts";
-import { BasePagination } from "@/components/pagination/base-pagination.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { DIContainer } from "@/services/di-container.ts";
+import type { ResponseCarData } from '@/types/api-service-types';
+import { ActionType } from '@/types/event-emitter-types';
+import { BasePagination } from '@/components/pagination/base-pagination';
+import { ServiceName } from '@/types/di-container-types';
+import { DIContainer } from '@/services/di-container';
 import {
   CARS_PER_PAGE,
   ERROR_MESSAGES,
   PAGE_NAME,
-} from "@/constants/constants.ts";
-import { errorHandler } from "@/utilities/utilities.ts";
-import { TypeNames } from "@/types/validator-types.ts";
-import type { GarageService } from "@/services/api/garage-service.ts";
+} from '@/constants/constants';
+import { errorHandler } from '@/utilities/utilities';
+import { TypeNames } from '@/types/validator-types';
+import type { GarageService } from '@/services/api/garage-service';
 
 export class GaragePagination extends BasePagination<
   GarageService,
   ResponseCarData
 > {
   protected limit;
+
   protected eventEmitter;
+
   protected apiHandler;
+
   private validator = DIContainer.getInstance().getService(
-    ServiceName.VALIDATOR,
+    ServiceName.VALIDATOR
   );
+
   constructor() {
     super(PAGE_NAME.GARAGE);
     const diContainer = DIContainer.getInstance();
@@ -33,7 +37,8 @@ export class GaragePagination extends BasePagination<
       if (!Array.isArray(data)) {
         return;
       }
-      const [newPage, isCreate] = data;
+      const items: unknown[] = data;
+      const [newPage, isCreate] = items;
       if (
         (this.validator.validate(TypeNames.number, newPage) ||
           newPage === null) &&

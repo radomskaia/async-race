@@ -1,4 +1,4 @@
-import type { CreateSVGIconOptions, ElementOptions } from "@/types/index.ts";
+import type { CreateSVGIconOptions, ElementOptions } from '@/types/index';
 
 export type CreateDOMElement = <T extends keyof HTMLElementTagNameMap>({
   tagName,
@@ -11,7 +11,7 @@ export type AddClassList = (classList: string[], element?: Element) => void;
 
 export type AddAttributes = (
   attributes: Record<string, string>,
-  element?: Element,
+  element?: Element
 ) => void;
 
 export type AddTextContent = (textContent: string, element: Element) => void;

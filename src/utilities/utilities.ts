@@ -1,5 +1,5 @@
-import { COLOR, SYMBOLS, ZERO } from "@/constants/constants.ts";
-import { CAR_BRANDS, CAR_MODELS } from "@/constants/cars-model.ts";
+import { COLOR, ONE, SYMBOLS, ZERO } from '@/constants/constants';
+import { CAR_BRANDS, CAR_MODELS } from '@/constants/cars-model';
 
 function getColorValue(): string {
   return Math.floor(Math.random() * COLOR.RANGE)
@@ -9,7 +9,7 @@ function getColorValue(): string {
 
 export function getRandomHEX(): string {
   let hexString = `${SYMBOLS.HASH}`;
-  for (let index = ZERO; index < COLOR.RGB.length; index++) {
+  for (let index = ZERO; index < COLOR.RGB.length; index += ONE) {
     hexString += getColorValue();
   }
   return hexString;
@@ -17,7 +17,7 @@ export function getRandomHEX(): string {
 
 export function getRandomCarName(): string {
   const carBrandIndex = Math.floor(
-    Math.random() * Object.keys(CAR_MODELS).length,
+    Math.random() * Object.keys(CAR_MODELS).length
   );
   const carBrand = CAR_BRANDS[carBrandIndex];
   const carModelIndex = Math.floor(Math.random() * CAR_MODELS[carBrand].length);

@@ -4,22 +4,24 @@ import {
   MESSAGES,
   PAGE_PATH,
   SYMBOLS,
-} from "@/constants/constants.ts";
-import type { Injectable } from "@/types/di-container-types.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import type { Route } from "@/types/router-type.ts";
-import { DIContainer } from "@/services/di-container.ts";
-import { ActionType } from "@/types/event-emitter-types.ts";
+} from '@/constants/constants';
+import type { Injectable } from '@/types/di-container-types';
+import { ServiceName } from '@/types/di-container-types';
+import type { Route } from '@/types/router-type';
+import { DIContainer } from '@/services/di-container';
+import { ActionType } from '@/types/event-emitter-types';
 
 export class Router implements Injectable {
   public name: ServiceName = ServiceName.ROUTER;
+
   private routes: Route = new Map();
+
   private container: HTMLElement | null = null;
 
   private currentPath = EMPTY_STRING;
 
   constructor() {
-    globalThis.addEventListener("hashchange", () => {
+    globalThis.addEventListener('hashchange', () => {
       this.routerChange();
     });
   }
@@ -37,8 +39,8 @@ export class Router implements Injectable {
   public navigateTo(path: string): void {
     this.currentPath = path;
     this.clearPage();
-    let route = this.routes.get(path) ?? this.routes.get(PAGE_PATH.NOT_FOUND);
-    if (!route) {
+    const Page = this.routes.get(path) ?? this.routes.get(PAGE_PATH.NOT_FOUND);
+    if (!Page) {
       throw new Error(MESSAGES.ROUTE_NOT_FOUND);
     }
     globalThis.location.hash = path;
@@ -48,7 +50,7 @@ export class Router implements Injectable {
     DIContainer.getInstance()
       .getService(ServiceName.EVENT_EMITTER)
       .notify({ type: ActionType.changeRoute, data: path });
-    this.container.append(new route().getElement());
+    this.container.append(new Page().getElement());
   }
 
   private clearPage(): void {

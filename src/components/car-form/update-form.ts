@@ -1,25 +1,29 @@
-import { BUTTON_TYPES } from "@/constants/buttons-constants.ts";
-import type { Car } from "@/types";
-import type { BaseButton } from "@/components/buttons/base-button.ts";
-import { BaseForm } from "@/components/car-form/base-form.ts";
-import { FormButtonsConfig } from "@/types/button-types.ts";
-import { errorHandler } from "@/utilities/utilities.ts";
-import { ActionType } from "@/types/event-emitter-types.ts";
-import { DIContainer } from "@/services/di-container.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
+import { BUTTON_TYPES } from '@/constants/buttons-constants';
+import type { Car } from '@/types';
+import type { BaseButton } from '@/components/buttons/base-button';
+import { BaseForm } from '@/components/car-form/base-form';
+import { FormButtonsConfig } from '@/types/button-types';
+import { errorHandler } from '@/utilities/utilities';
+import { ActionType } from '@/types/event-emitter-types';
+import { DIContainer } from '@/services/di-container';
+import { ServiceName } from '@/types/di-container-types';
 
 export class UpdateForm extends BaseForm {
   private formButtons: BaseButton[] = [];
+
   private formButtonsConfig = FormButtonsConfig;
+
   private eventEmitter = DIContainer.getInstance().getService(
-    ServiceName.EVENT_EMITTER,
+    ServiceName.EVENT_EMITTER
   );
+
   private readonly id;
+
   constructor(value: Car) {
     super(value);
     this.addFormButtons();
     this.id = value.id;
-    this.colorElement.getElement().addEventListener("change", () => {
+    this.colorElement.getElement().addEventListener('change', () => {
       this.eventEmitter.notify({
         type: ActionType.updateCar,
         data: {

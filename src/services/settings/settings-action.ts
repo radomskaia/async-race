@@ -1,7 +1,8 @@
-import type { ButtonSettings } from "@/components/buttons/settings/button-settings.ts";
+import type { ButtonSettings } from '@/components/buttons/settings/button-settings';
 
 export abstract class SettingsAction {
   protected abstract isOff: boolean;
+
   protected constructor(protected button: ButtonSettings) {
     this.button = button;
   }

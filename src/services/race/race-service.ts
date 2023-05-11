@@ -1,28 +1,36 @@
-import { AnimateCar } from "@/services/race/animate-car.ts";
+import { AnimateCar } from '@/services/race/animate-car';
 import {
   ERROR_MESSAGES,
   MS_IS_SECOND,
   ONE,
   TWO,
   ZERO,
-} from "@/constants/constants.ts";
-import type { AnimationData, RaceData } from "@/types/race-service-types.ts";
-import { DIContainer } from "@/services/di-container.ts";
-import type { Injectable } from "@/types/di-container-types.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { ActionType } from "@/types/event-emitter-types.ts";
-import type { Callback } from "@/types";
-import { errorHandler } from "@/utilities/utilities.ts";
+} from '@/constants/constants';
+import type { AnimationData, RaceData } from '@/types/race-service-types';
+import { DIContainer } from '@/services/di-container';
+import type { Injectable } from '@/types/di-container-types';
+import { ServiceName } from '@/types/di-container-types';
+import { ActionType } from '@/types/event-emitter-types';
+import type { Callback } from '@/types';
+import { errorHandler } from '@/utilities/utilities';
 
 export class RaceService implements Injectable {
   public name: ServiceName = ServiceName.RACE;
+
   private diContainer = DIContainer.getInstance();
+
   private engineService = this.diContainer.getService(ServiceName.ENGINE);
+
   private eventEmitter = this.diContainer.getService(ServiceName.EVENT_EMITTER);
+
   private cars: Record<number, AnimationData> = {};
+
   private distance = ZERO;
+
   private container: HTMLElement | null = null;
+
   private raceStack: number[] = [];
+
   private abortControllers = new Map<number, AbortController>();
 
   private static calculateDuration(data: RaceData): number {
@@ -59,8 +67,7 @@ export class RaceService implements Injectable {
   public async stopSingleRace(id: number, isRace = false): Promise<void> {
     const car = this.cars[id];
     const rate = (car.duration * TWO) / MS_IS_SECOND;
-    let callback: Callback | undefined;
-    callback = (): void => {
+    const callback: Callback = (): void => {
       this.abortControllers.get(id)?.abort(ERROR_MESSAGES.RACE_STOPPED);
       this.abortControllers.delete(id);
     };
@@ -101,15 +108,15 @@ export class RaceService implements Injectable {
     const startPromises = [];
     const animationPromises = [];
     this.eventEmitter.notify({ type: ActionType.raceStarted });
-    for (const id in this.cars) {
+    for (const id of Object.keys(this.cars)) {
       const promise = this.startEngine(Number(id));
       startPromises.push(promise);
       animationPromises.push(
-        promise.then(() => this.startAnimation(Number(id))),
+        promise.then(() => this.startAnimation(Number(id)))
       );
       this.raceStack.push(Number(id));
     }
-    Promise.allSettled(startPromises).then(() => {
+    void Promise.allSettled(startPromises).then(() => {
       this.eventEmitter.notify({ type: ActionType.enginesStarted });
     });
 

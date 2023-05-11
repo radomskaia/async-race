@@ -1,11 +1,11 @@
-import styles from "./button.module.css";
+import styles from './button.module.css';
 
-import { BaseComponent } from "@/components/base-component.ts";
-import type { ButtonOptions, Callback } from "@/types/button-types.ts";
-import { ActionType } from "@/types/event-emitter-types.ts";
-import { ZERO } from "@/constants/constants.ts";
+import { BaseComponent } from '@/components/base-component';
+import type { ButtonOptions, Callback } from '@/types/button-types';
+import { ActionType } from '@/types/event-emitter-types';
+import { ZERO } from '@/constants/constants';
 
-export class BaseButton extends BaseComponent<"button", ButtonOptions> {
+export class BaseButton extends BaseComponent<'button', ButtonOptions> {
   private wasDisabled: {
     isDisabled: boolean;
     singleStack: boolean[];
@@ -13,6 +13,7 @@ export class BaseButton extends BaseComponent<"button", ButtonOptions> {
     isDisabled: false,
     singleStack: [],
   };
+
   constructor(callback?: Callback) {
     super();
     if (callback) {
@@ -29,14 +30,7 @@ export class BaseButton extends BaseComponent<"button", ButtonOptions> {
   }
 
   public addListener(callback: Callback): void {
-    this.element.addEventListener("click", callback);
-  }
-
-  protected createElement(): HTMLButtonElement {
-    return this.createDOMElement({
-      tagName: "button",
-      classList: [styles.button],
-    });
+    this.element.addEventListener('click', callback);
   }
 
   public addRaceListeners(id?: number, isSingle = false): void {
@@ -77,6 +71,13 @@ export class BaseButton extends BaseComponent<"button", ButtonOptions> {
     this.registerEvent(ActionType.raceStarted, () => {
       this.wasDisabled.isDisabled = this.element.disabled;
       this.disabledElement(true);
+    });
+  }
+
+  protected createElement(): HTMLButtonElement {
+    return this.createDOMElement({
+      tagName: 'button',
+      classList: [styles.button],
     });
   }
 }

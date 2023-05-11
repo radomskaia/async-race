@@ -1,9 +1,11 @@
-import { ANIMATE_FILL_MODE, ZERO } from "@/constants/constants.ts";
-import type { Callback } from "@/types";
+import { ANIMATE_FILL_MODE, ZERO } from '@/constants/constants';
+import type { Callback } from '@/types';
 
 export class AnimateCar {
   private animation: Animation | null = null;
+
   private isAnimating = false;
+
   constructor(private car: SVGElement) {}
 
   public animate(distance: number, duration: number): void {
@@ -18,9 +20,9 @@ export class AnimateCar {
         },
       ],
       {
-        duration: duration,
+        duration,
         fill: ANIMATE_FILL_MODE,
-      },
+      }
     );
   }
 
@@ -33,7 +35,7 @@ export class AnimateCar {
     this.animation?.cancel();
   }
 
-  public async reverse(rate: number, callback?: Callback): Promise<void> {
+  public reverse(rate: number, callback?: Callback): void {
     if (!this.animation || !this.isAnimating) {
       return;
     }

@@ -1,21 +1,21 @@
-import type { Callback } from "@/types/button-types.ts";
+import type { Callback } from '@/types/button-types';
 
 export enum ActionType {
-  listUpdated = "listUpdated",
-  winnerDetected = "winnerDetected",
-  raceStarted = "raceStarted",
-  raceEnded = "raceEnded",
-  singleRaceStarted = "singleRaceStarted",
-  singleRaceEnded = "singleRaceEnded",
-  updateCar = "updateCar",
-  paginationUpdated = "paginationUpdated",
-  changeRoute = "changeRoute",
-  enginesStarted = "enginesStarted",
+  listUpdated = 'listUpdated',
+  winnerDetected = 'winnerDetected',
+  raceStarted = 'raceStarted',
+  raceEnded = 'raceEnded',
+  singleRaceStarted = 'singleRaceStarted',
+  singleRaceEnded = 'singleRaceEnded',
+  updateCar = 'updateCar',
+  paginationUpdated = 'paginationUpdated',
+  changeRoute = 'changeRoute',
+  enginesStarted = 'enginesStarted',
 }
 
 export type RegisterObserver = (
   eventType: ActionType,
-  observer: Observer,
+  observer: Observer
 ) => void;
 
 export interface Action {

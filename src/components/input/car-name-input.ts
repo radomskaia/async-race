@@ -1,10 +1,10 @@
-import { BaseInput } from "@/components/input/base-input.ts";
+import { BaseInput } from '@/components/input/base-input';
 import {
   INPUT_NAMES,
   INPUT_TYPES,
   PLACEHOLDER,
-} from "@/constants/input-constants.ts";
-import carStyles from "@/components/cars/cars-list.module.css";
+} from '@/constants/input-constants';
+import carStyles from '@/components/cars/cars-list.module.css';
 
 export class CarNameInput extends BaseInput {
   constructor(value?: string) {

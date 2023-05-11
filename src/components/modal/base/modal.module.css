@@ -33,7 +33,7 @@
 
 .form {
   display: grid;
-  grid-template: "input input" "cancel confirm" / 1fr 1fr;
+  grid-template: 'input input' 'cancel confirm' / 1fr 1fr;
 }
 
 .input {
@@ -45,6 +45,7 @@
 .modal[open] {
   opacity: 1;
   visibility: visible;
+  animation: modalOpen 0.2s ease-in-out;
   pointer-events: auto;
 }
 
@@ -85,10 +86,6 @@ html:has(.modal[open]) {
   to {
     background: var(--overlay);
   }
-}
-
-.modal[open] {
-  animation: modalOpen 0.2s ease-in-out;
 }
 
 .modal[open]::backdrop {

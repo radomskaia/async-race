@@ -2,12 +2,13 @@ import type {
   Action,
   Observer,
   RegisterObserver,
-} from "@/types/event-emitter-types.ts";
-import type { Injectable } from "@/types/di-container-types.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
+} from '@/types/event-emitter-types';
+import type { Injectable } from '@/types/di-container-types';
+import { ServiceName } from '@/types/di-container-types';
 
 export class EventEmitter implements Injectable {
   public name = ServiceName.EVENT_EMITTER;
+
   private observers = new Map<string, Observer[]>();
 
   public subscribe: RegisterObserver = (eventType, observer) => {

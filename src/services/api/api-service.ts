@@ -4,7 +4,7 @@ import {
   COUNT_HEADER,
   ERROR_MESSAGES,
   ZERO,
-} from "@/constants/constants.ts";
+} from '@/constants/constants';
 import type {
   ResponseData,
   DeleteData,
@@ -12,22 +12,24 @@ import type {
   GetDataHandler,
   CreateOrUpdateHandler,
   SendData,
-} from "@/types/api-service-types.ts";
-import { REQUEST_METHOD } from "@/types/api-service-types.ts";
-import type { Injectable } from "@/types/di-container-types.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { errorHandler } from "@/utilities/utilities.ts";
-import { DIContainer } from "@/services/di-container.ts";
-import { TypeNames } from "@/types/validator-types.ts";
+} from '@/types/api-service-types';
+import { RequestMethod } from '@/types/api-service-types';
+import type { Injectable } from '@/types/di-container-types';
+import { ServiceName } from '@/types/di-container-types';
+import { errorHandler } from '@/utilities/utilities';
+import { DIContainer } from '@/services/di-container';
+import { TypeNames } from '@/types/validator-types';
 
 export class ApiService implements Injectable {
   public name: ServiceName = ServiceName.API;
+
   private baseUrl = API_URL;
+
   private headers = API_HEADER;
 
   public static getResponse: CombinedResponse<Response> = async (
     url,
-    init?,
+    init?
   ) => {
     const response = await fetch(url, init);
     if (init?.signal?.aborted) {
@@ -38,14 +40,13 @@ export class ApiService implements Injectable {
 
   public static getResponseData: CombinedResponse<ResponseData> = async (
     url,
-    init?,
+    init?
   ) => {
     const response = await this.getResponse(url, init);
-    let totalCount;
     if (!response.ok) {
-      throw response;
+      throw new Error(`${response.status} ${response.statusText}`);
     }
-    totalCount = ApiService.getTotalCountCars(response);
+    const totalCount = ApiService.getTotalCountCars(response);
     if (totalCount < ZERO) {
       throw new Error(ERROR_MESSAGES.INVALID_DATA);
     }
@@ -66,11 +67,12 @@ export class ApiService implements Injectable {
     try {
       data = await ApiService.getResponseData(baseUrl);
     } catch (error) {
-      throw new Error(`${ERROR_MESSAGES.FETCH}${error}`);
+      const message = error instanceof Error ? error.message : String(error);
+      throw new Error(`${ERROR_MESSAGES.FETCH}${message}`);
     }
 
     const validator = DIContainer.getInstance().getService(
-      ServiceName.VALIDATOR,
+      ServiceName.VALIDATOR
     );
     if (!validator.validate(TypeNames.responseData, data)) {
       throw new Error(ERROR_MESSAGES.INVALID_DATA);
@@ -83,37 +85,34 @@ export class ApiService implements Injectable {
 
     try {
       await ApiService.getResponse(baseUrl, {
-        method: REQUEST_METHOD.DELETE,
+        method: RequestMethod.DELETE,
       });
     } catch (error) {
       errorHandler(error);
     }
   };
 
-  public updateData: CreateOrUpdateHandler = async (url, data, signal?) => {
-    return await this.sendData(url, data, REQUEST_METHOD.PUT, signal);
-  };
+  public updateData: CreateOrUpdateHandler = async (url, data, signal?) =>
+    this.sendData(url, data, RequestMethod.PUT, signal);
 
-  public createData: CreateOrUpdateHandler = async (url, data, signal?) => {
-    return await this.sendData(url, data, REQUEST_METHOD.POST, signal);
-  };
+  public createData: CreateOrUpdateHandler = async (url, data, signal?) =>
+    this.sendData(url, data, RequestMethod.POST, signal);
 
-  public patchData: CreateOrUpdateHandler = async (url, data, signal?) => {
-    return await this.sendData(url, data, REQUEST_METHOD.PATCH, signal);
-  };
+  public patchData: CreateOrUpdateHandler = async (url, data, signal?) =>
+    this.sendData(url, data, RequestMethod.PATCH, signal);
 
   private sendData: SendData = async (url, data, method, signal?) => {
     const baseUrl = `${this.baseUrl}${url}`;
     const init: RequestInit = { method, signal };
 
-    if (method !== REQUEST_METHOD.PATCH) {
+    if (method !== RequestMethod.PATCH) {
       init.headers = this.headers;
       init.body = JSON.stringify(data);
     }
     const response = await ApiService.getResponse(baseUrl, init);
     if (!response.ok) {
-      throw response;
+      throw new Error(`${response.status} ${response.statusText}`);
     }
-    return await response.json();
+    return response.json();
   };
 }

@@ -1,16 +1,22 @@
-import path, { resolve } from "path";
-import { defineConfig } from "vite";
-import autoprefixer from "autoprefixer";
-import checker from "vite-plugin-checker";
-import tsconfigPaths from "vite-tsconfig-paths";
+import path, { resolve } from 'path';
+import { fileURLToPath } from 'url';
+import { defineConfig } from 'vite';
+import autoprefixer from 'autoprefixer';
+import checkerPlugin from 'vite-plugin-checker';
+import tsconfigPaths from 'vite-tsconfig-paths';
+
+// vite-plugin-checker 0.4 is CommonJS: default export lands under .default
+const checker = checkerPlugin.default ?? checkerPlugin;
+
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  base: "./",
+  base: './',
   build: {
     sourcemap: true,
     rollupOptions: {
       input: {
-        main: resolve(__dirname, "index.html"),
+        main: resolve(rootDir, 'index.html'),
       },
     },
     cssCodeSplit: false,
@@ -28,7 +34,7 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      '@': path.resolve(rootDir, './src'),
     },
   },
 });

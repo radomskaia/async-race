@@ -1,31 +1,33 @@
-import { BaseComponent } from "@/components/base-component.ts";
-import utilitiesStyles from "@/styles/utilities.module.css";
-import type { BaseButton } from "@/components/buttons/base-button.ts";
-import { type Callback } from "@/types";
-import { IconButton } from "@/components/buttons/icon-button.ts";
-import { BUTTON_TEXT, ICON_PATH } from "@/constants/buttons-constants.ts";
-import carStyles from "@/components/cars/cars-list.module.css";
-import { ONE, SYMBOLS, ZERO } from "@/constants/constants.ts";
-import { PaginationButtonConfig } from "@/types/button-types.ts";
-import { ActionType } from "@/types/event-emitter-types.ts";
+import { BaseComponent } from '@/components/base-component';
+import utilitiesStyles from '@/styles/utilities.module.css';
+import type { BaseButton } from '@/components/buttons/base-button';
+import { type Callback } from '@/types';
+import { IconButton } from '@/components/buttons/icon-button';
+import { BUTTON_TEXT, ICON_PATH } from '@/constants/buttons-constants';
+import carStyles from '@/components/cars/cars-list.module.css';
+import { ONE, SYMBOLS, ZERO } from '@/constants/constants';
+import { PaginationButtonConfig } from '@/types/button-types';
+import { ActionType } from '@/types/event-emitter-types';
 import type {
   ResponseCarData,
   ResponseWinnerData,
-} from "@/types/api-service-types.ts";
-import { DIContainer } from "@/services/di-container.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { errorHandler } from "@/utilities/utilities.ts";
-import { TypeNames } from "@/types/validator-types.ts";
-import type { EventEmitter } from "@/services/event-emitter.ts";
-import type { WinnerService } from "@/services/api/winner-service.ts";
-import type { GarageService } from "@/services/api/garage-service.ts";
+} from '@/types/api-service-types';
+import { DIContainer } from '@/services/di-container';
+import { ServiceName } from '@/types/di-container-types';
+import { errorHandler } from '@/utilities/utilities';
+import { TypeNames } from '@/types/validator-types';
+import type { EventEmitter } from '@/services/event-emitter';
+import type { WinnerService } from '@/services/api/winner-service';
+import type { GarageService } from '@/services/api/garage-service';
 
 export abstract class BasePagination<
   T extends WinnerService | GarageService,
-  D extends ResponseWinnerData | ResponseCarData,
-> extends BaseComponent<"div"> {
+  D extends ResponseWinnerData | ResponseCarData
+> extends BaseComponent<'div'> {
   protected currentPage: number;
+
   private buttons: Record<string, BaseButton> = {};
+
   private buttonsConfig: {
     name: PaginationButtonConfig;
     callback: Callback;
@@ -59,11 +61,17 @@ export abstract class BasePagination<
       },
     },
   ];
+
   private readonly currentPageElement: HTMLParagraphElement;
+
   private readonly counterElement: HTMLSpanElement;
+
   private lastPage: number;
+
   protected abstract limit: number;
+
   protected abstract eventEmitter: EventEmitter;
+
   protected abstract apiHandler: T;
 
   protected constructor(pageName: string) {
@@ -71,11 +79,11 @@ export abstract class BasePagination<
     const storage = DIContainer.getInstance().getService(ServiceName.STORAGE);
 
     const currentPage = Number(
-      storage.load(pageName, TypeNames.positiveNumber),
+      storage.load(pageName, TypeNames.positiveNumber)
     );
     this.currentPage = currentPage || ONE;
 
-    window.addEventListener("beforeunload", () => {
+    window.addEventListener('beforeunload', () => {
       storage.save(pageName, this.currentPage);
     });
     this.registerEvent(ActionType.changeRoute, () => {
@@ -83,11 +91,11 @@ export abstract class BasePagination<
     });
 
     this.counterElement = this.createDOMElement({
-      tagName: "span",
+      tagName: 'span',
       textContent: String(ONE),
     });
     this.currentPageElement = this.createDOMElement({
-      tagName: "p",
+      tagName: 'p',
     });
     this.addPagination();
     this.addPageName(pageName);
@@ -96,7 +104,7 @@ export abstract class BasePagination<
 
   public async setPage(
     newPage: number | null,
-    isCreate?: boolean,
+    isCreate?: boolean
   ): Promise<void> {
     if (newPage === this.currentPage) {
       return;
@@ -124,9 +132,9 @@ export abstract class BasePagination<
     });
   }
 
-  protected createElement(): HTMLElementTagNameMap["div"] {
+  protected createElement(): HTMLElementTagNameMap['div'] {
     return this.createDOMElement({
-      tagName: "div",
+      tagName: 'div',
       classList: [
         utilitiesStyles.flex,
         utilitiesStyles.gap30,
@@ -159,7 +167,7 @@ export abstract class BasePagination<
 
   private addPagination(): void {
     const pagination = this.createDOMElement({
-      tagName: "div",
+      tagName: 'div',
       classList: [
         utilitiesStyles.flex,
         utilitiesStyles.justifyBetween,
@@ -172,7 +180,7 @@ export abstract class BasePagination<
       this.buttons[PaginationButtonConfig.PREVIOUS].getElement(),
       this.currentPageElement,
       this.buttons[PaginationButtonConfig.NEXT].getElement(),
-      this.buttons[PaginationButtonConfig.LAST].getElement(),
+      this.buttons[PaginationButtonConfig.LAST].getElement()
     );
     this.appendElement(pagination);
   }
@@ -185,7 +193,7 @@ export abstract class BasePagination<
           path: ICON_PATH[config.name],
           classList: [carStyles.icon],
         },
-        config.callback,
+        config.callback
       );
       this.buttons[config.name] = button;
       button.addRaceListeners();
@@ -194,7 +202,7 @@ export abstract class BasePagination<
 
   private addPageName(pageName: string): void {
     const pageNameElement = this.createDOMElement({
-      tagName: "p",
+      tagName: 'p',
       textContent: pageName,
     });
     const openBracket = document.createTextNode(SYMBOLS.BRACKET.OPEN);

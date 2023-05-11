@@ -1,8 +1,8 @@
-import styles from "./button.module.css";
+import styles from './button.module.css';
 
-import { BaseButton } from "@/components/buttons/base-button.ts";
-import { ATTRIBUTES } from "@/constants/constants.ts";
-import type { ButtonOptions, Callback } from "@/types/button-types.ts";
+import { BaseButton } from '@/components/buttons/base-button';
+import { ATTRIBUTES } from '@/constants/constants';
+import type { ButtonOptions, Callback } from '@/types/button-types';
 
 export class IconButton extends BaseButton {
   protected useSVGIcon: SVGUseElement;

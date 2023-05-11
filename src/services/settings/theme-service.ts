@@ -1,21 +1,24 @@
-import type { ButtonSettings } from "@/components/buttons/settings/button-settings.ts";
-import { SettingsAction } from "@/services/settings/settings-action.ts";
-import { MESSAGES } from "@/constants/constants.ts";
+import type { ButtonSettings } from '@/components/buttons/settings/button-settings';
+import { SettingsAction } from '@/services/settings/settings-action';
+import { MESSAGES } from '@/constants/constants';
 import {
   DARK_THEME_ATTRIBUTE,
   DARK_THEME_MEDIA_QUERY,
-} from "@/constants/theme-constants.ts";
+} from '@/constants/theme-constants';
 
 export class ThemeService extends SettingsAction {
   private static instance: ThemeService | undefined;
+
   protected isOff: boolean;
+
   private mediaQueryList: MediaQueryList;
+
   constructor(themeButton: ButtonSettings) {
     super(themeButton);
     this.mediaQueryList = globalThis.matchMedia(DARK_THEME_MEDIA_QUERY);
     this.isOff = this.mediaQueryList.matches;
     this.changeTheme(this.isOff);
-    this.mediaQueryList.addEventListener("change", (event) => {
+    this.mediaQueryList.addEventListener('change', (event) => {
       this.changeTheme(event.matches);
     });
   }
