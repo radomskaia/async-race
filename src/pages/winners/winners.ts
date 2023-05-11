@@ -1,34 +1,39 @@
-import { BaseComponent } from "@/components/base-component.ts";
-import utilitiesStyles from "@/styles/utilities.module.css";
-import { WinnerPagination } from "@/components/pagination/winner-pagination.ts";
-import styles from "@/pages/winners/winners.module.css";
-import type { FullData } from "@/types/api-service-types.ts";
-import { Order, Sort } from "@/types/api-service-types.ts";
-import { IconButton } from "@/components/buttons/icon-button.ts";
-import { BUTTON_TEXT, ICON_PATH } from "@/constants/buttons-constants.ts";
-import { DIContainer } from "@/services/di-container.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { StorageKeys } from "@/types/session-storage-types.ts";
+import { BaseComponent } from '@/components/base-component';
+import utilitiesStyles from '@/styles/utilities.module.css';
+import { WinnerPagination } from '@/components/pagination/winner-pagination';
+import styles from '@/pages/winners/winners.module.css';
+import type { FullData } from '@/types/api-service-types';
+import { Order, Sort } from '@/types/api-service-types';
+import { IconButton } from '@/components/buttons/icon-button';
+import { BUTTON_TEXT, ICON_PATH } from '@/constants/buttons-constants';
+import { DIContainer } from '@/services/di-container';
+import { ServiceName } from '@/types/di-container-types';
+import { StorageKeys } from '@/types/session-storage-types';
 import {
   ATTRIBUTES,
   SUFFIXES,
   TWO,
   WINNERS_TABLE_HEADERS,
-} from "@/constants/constants.ts";
-import carStyles from "@/components/cars/cars-list.module.css";
-import { ActionType } from "@/types/event-emitter-types.ts";
-import { TypeNames } from "@/types/validator-types.ts";
+} from '@/constants/constants';
+import carStyles from '@/components/cars/cars-list.module.css';
+import { ActionType } from '@/types/event-emitter-types';
+import { TypeNames } from '@/types/validator-types';
 
-export class Winners extends BaseComponent<"div"> {
+export class Winners extends BaseComponent<'div'> {
   private pagination;
+
   private isASC = false;
+
   private readonly order;
+
   private sort;
+
   private tableWrapper = this.createDOMElement({
-    tagName: "div",
+    tagName: 'div',
   });
+
   private validator = DIContainer.getInstance().getService(
-    ServiceName.VALIDATOR,
+    ServiceName.VALIDATOR
   );
 
   constructor() {
@@ -43,7 +48,7 @@ export class Winners extends BaseComponent<"div"> {
     this.appendElement(this.createUIPanel());
 
     this.appendElement(this.tableWrapper);
-    window.addEventListener("beforeunload", () => {
+    window.addEventListener('beforeunload', () => {
       storage.save(StorageKeys.isASC, this.isASC);
       storage.save(StorageKeys.sort, this.sort);
     });
@@ -62,7 +67,7 @@ export class Winners extends BaseComponent<"div"> {
 
   protected createElement(): HTMLDivElement {
     return this.createDOMElement({
-      tagName: "div",
+      tagName: 'div',
       classList: [
         utilitiesStyles.container,
         utilitiesStyles.flex,
@@ -87,7 +92,7 @@ export class Winners extends BaseComponent<"div"> {
         button
           .getElement()
           .classList.toggle(styles.orderIconRotate, this.isASC);
-      },
+      }
     );
     button.getElement().classList.toggle(styles.orderIconRotate, this.isASC);
     return button;
@@ -95,7 +100,7 @@ export class Winners extends BaseComponent<"div"> {
 
   private createUIPanel(): HTMLDivElement {
     const uiPanel = this.createDOMElement({
-      tagName: "div",
+      tagName: 'div',
       classList: [
         utilitiesStyles.flex,
         utilitiesStyles.gap20,
@@ -106,17 +111,17 @@ export class Winners extends BaseComponent<"div"> {
 
     uiPanel.append(
       this.createDropList(),
-      this.createOrderButton().getElement(),
+      this.createOrderButton().getElement()
     );
     return uiPanel;
   }
 
   private createDropList(): HTMLSelectElement {
     const selectElement = this.createDOMElement({
-      tagName: "select",
+      tagName: 'select',
       classList: [styles.filter],
     });
-    selectElement.addEventListener("change", () => {
+    selectElement.addEventListener('change', () => {
       if (this.validator.validate(TypeNames.sort, selectElement.value)) {
         this.sort = selectElement.value;
         this.pagination.setSort(this.sort);
@@ -125,10 +130,10 @@ export class Winners extends BaseComponent<"div"> {
 
     for (const value of Object.values(Sort)) {
       const optionElement = this.createDOMElement({
-        tagName: "option",
+        tagName: 'option',
         textContent: value,
         attributes: {
-          value: value,
+          value,
         },
       });
       if (value === this.sort) {
@@ -142,7 +147,8 @@ export class Winners extends BaseComponent<"div"> {
 
   private createWinnerTable(data: FullData[]): HTMLTableElement {
     const table = this.createDOMElement({
-      tagName: "table",
+      tagName: 'table',
+      classList: [styles.table, utilitiesStyles.widthFull],
     });
 
     this.tableWrapper.append(table);
@@ -157,12 +163,14 @@ export class Winners extends BaseComponent<"div"> {
   private createTableHeader(): HTMLTableRowElement {
     const headers = WINNERS_TABLE_HEADERS;
     const tr = this.createDOMElement({
-      tagName: "tr",
+      tagName: 'tr',
+      classList: [styles.tableRow],
     });
     for (const header of headers) {
       const th = this.createDOMElement({
-        tagName: "th",
+        tagName: 'th',
         textContent: header,
+        classList: [styles.tableHeader],
       });
       tr.append(th);
     }
@@ -177,7 +185,8 @@ export class Winners extends BaseComponent<"div"> {
     time,
   }: FullData): HTMLTableRowElement {
     const tr = this.createDOMElement({
-      tagName: "tr",
+      tagName: 'tr',
+      classList: [styles.tableRow],
     });
 
     const rowData = [
@@ -188,11 +197,11 @@ export class Winners extends BaseComponent<"div"> {
       `${time.toFixed(TWO)}${SUFFIXES.SECONDS}`,
     ];
     for (const data of rowData) {
-      let td;
+      const td = this.createDOMElement({
+        tagName: 'td',
+        classList: [styles.tableData],
+      });
       if (data === color) {
-        td = this.createDOMElement({
-          tagName: "td",
-        });
         const { use, svg } = this.createSVG({
           classList: [carStyles.carIcon],
           path: ICON_PATH.CAR,
@@ -200,10 +209,7 @@ export class Winners extends BaseComponent<"div"> {
         use.setAttribute(ATTRIBUTES.FILL, color);
         td.append(svg);
       } else {
-        td = this.createDOMElement({
-          tagName: "td",
-          textContent: data,
-        });
+        this.addTextContent(data, td);
       }
       tr.append(td);
     }
