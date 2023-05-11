@@ -1,4 +1,4 @@
-@import "styles/variables.css";
+@import 'styles/variables.css';
 
 /* base */
 *,
@@ -31,15 +31,14 @@ ul {
 
 body {
   padding-bottom: 20px;
-  font-family: "Montserrat", sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.8rem;
   color: var(--primary);
-  background-image:
-    linear-gradient(
+  background-image: linear-gradient(
       rgba(var(--content-background-alpha50)),
       rgba(var(--content-background-alpha50))
     ),
-    url("../bg.webp");
+    url('../bg.webp');
 }
 
 input::placeholder {
@@ -63,30 +62,8 @@ input {
   }
 }
 
-table {
-  border-collapse: collapse;
-  width: 100%;
-  text-align: left;
-}
-
-th,
-td {
-  border-bottom: 1px solid var(--primary);
-  padding: 10px 15px;
-}
-
-th {
-  font-weight: 700;
-  color: var(--secondary);
-  background-color: var(--primary-alpha);
-}
-
-tr:hover {
-  background-color: var(--secondary-alpha);
-}
-
-td svg {
-  vertical-align: middle;
-  width: 20px;
-  height: 20px;
+@media screen and (max-width: 29rem) {
+  html {
+    font-size: 50%;
+  }
 }

@@ -1,22 +1,23 @@
-import { BaseComponent } from "@/components/base-component.ts";
-import type { BaseButton } from "@/components/buttons/base-button.ts";
-import { BUTTON_TEXT, ICON_PATH } from "@/constants/buttons-constants.ts";
-import { IconButton } from "@/components/buttons/icon-button.ts";
-import carStyles from "@/components/cars/cars-list.module.css";
-import type { Car, CarProperties } from "@/types";
-import utilitiesStyles from "@/styles/utilities.module.css";
-import { UpdateForm } from "@/components/car-form/update-form.ts";
-import type { Callback } from "@/types/button-types.ts";
-import { ControlsButtonConfig } from "@/types/button-types.ts";
-import { ActionType } from "@/types/event-emitter-types.ts";
-import { DIContainer } from "@/services/di-container.ts";
-import { ServiceName } from "@/types/di-container-types.ts";
-import { errorHandler } from "@/utilities/utilities.ts";
-import { ATTRIBUTES, ERROR_MESSAGES } from "@/constants/constants.ts";
-import { TypeNames } from "@/types/validator-types.ts";
+import { BaseComponent } from '@/components/base-component';
+import type { BaseButton } from '@/components/buttons/base-button';
+import { BUTTON_TEXT, ICON_PATH } from '@/constants/buttons-constants';
+import { IconButton } from '@/components/buttons/icon-button';
+import carStyles from '@/components/cars/cars-list.module.css';
+import type { Car, CarProperties } from '@/types';
+import utilitiesStyles from '@/styles/utilities.module.css';
+import { UpdateForm } from '@/components/car-form/update-form';
+import type { Callback } from '@/types/button-types';
+import { ControlsButtonConfig } from '@/types/button-types';
+import { ActionType } from '@/types/event-emitter-types';
+import { DIContainer } from '@/services/di-container';
+import { ServiceName } from '@/types/di-container-types';
+import { errorHandler } from '@/utilities/utilities';
+import { ATTRIBUTES, ERROR_MESSAGES } from '@/constants/constants';
+import { TypeNames } from '@/types/validator-types';
 
-export class CarItem extends BaseComponent<"li"> {
+export class CarItem extends BaseComponent<'li'> {
   private controlsButtons: Record<string, BaseButton> = {};
+
   private readonly buttonsConfig: {
     title: ControlsButtonConfig;
     callback: Callback;
@@ -57,12 +58,19 @@ export class CarItem extends BaseComponent<"li"> {
       action: (button: IconButton): void => this.registerStopButton(button),
     },
   ];
+
   private readonly form;
+
   private readonly useElement;
+
   private readonly carElement;
+
   private readonly garageService;
+
   private readonly raceService;
+
   private readonly eventEmitter;
+
   private readonly id;
 
   constructor(value: Car) {
@@ -108,7 +116,7 @@ export class CarItem extends BaseComponent<"li"> {
 
   protected createElement(): HTMLLIElement {
     return this.createDOMElement({
-      tagName: "li",
+      tagName: 'li',
       classList: [
         utilitiesStyles.flex,
         utilitiesStyles.flexColumn,
@@ -119,11 +127,12 @@ export class CarItem extends BaseComponent<"li"> {
 
   private createCarPanel(): HTMLDivElement {
     const carPanel = this.createDOMElement({
-      tagName: "div",
+      tagName: 'div',
       classList: [
         utilitiesStyles.flex,
         utilitiesStyles.justifyBetween,
         utilitiesStyles.alignCenter,
+        carStyles.carPanel,
       ],
     });
     carPanel.append(this.form.getElement(), this.addControlsButtons());
@@ -132,7 +141,7 @@ export class CarItem extends BaseComponent<"li"> {
 
   private createButtonWrapper(): HTMLDivElement {
     return this.createDOMElement({
-      tagName: "div",
+      tagName: 'div',
       classList: [
         utilitiesStyles.flex,
         utilitiesStyles.alignCenter,
@@ -150,7 +159,7 @@ export class CarItem extends BaseComponent<"li"> {
           path: ICON_PATH[title],
           classList: [carStyles.icon],
         },
-        callback,
+        callback
       );
       this.appendElement(button.getElement());
       this.controlsButtons[title] = button;
